@@ -251,8 +251,11 @@ just neovim-check
 ```
 
 On macOS, direct Go test/vet commands need `-tags bingonative`. The native
-debugger acceptance suites are `just e2e-linux` and `just e2e-darwin`; Darwin
-execution requires a suitable local/self-hosted Apple Silicon machine.
+debugger acceptance suites are `just e2e-linux` and `just e2e-darwin`. For PRs
+that require Darwin verification, run the trusted main branch's `e2e-darwin`
+recipe against the PR head on local Apple Silicon, review any PR changes to the
+recipe, and have a maintainer add `darwin-e2e-verified` after the suite passes.
+See the [Darwin verification gate](../AGENTS.md#test-layering).
 Contributor source-extension work uses `just vscode-dev`, then the explicit
 Extension Development Host command in the
 [extension guide](../editors/vscode/README.md). It does not rebuild the examples.
