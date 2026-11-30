@@ -190,7 +190,11 @@ function renderSession(
   );
   const side = renderInspector(document, session, host);
   workspace.append(graph, side);
-  main.append(workspace, renderThreads(document, session), renderTimeline(document, session));
+  main.append(
+    workspace,
+    renderThreads(document, session, host),
+    renderTimeline(document, session),
+  );
 
   search.addEventListener("input", () => {
     state.setQuery(search.value);
@@ -1034,6 +1038,7 @@ function compactSource(file: string, line: number): string {
 function renderThreads(
   document: Document,
   session: SessionViewModel,
+  host: WebviewHost,
 ): HTMLElement {
   const panel = document.createElement("section");
   panel.className = "threads";
@@ -1042,9 +1047,30 @@ function renderThreads(
   panel.append(heading);
   const list = document.createElement("div");
   list.className = "thread-list";
+  const goroutineIDs = new Set(
+    (session.snapshot?.goroutines ?? []).map((goroutine) => goroutine.id),
+  );
   for (const thread of session.snapshot?.threads ?? []) {
-    const item = document.createElement("div");
-    item.className = `thread${thread.current ? " current" : ""}`;
+    const selectable = thread.goid > 0 && goroutineIDs.has(thread.goid);
+    const item = document.createElement("button");
+    item.type = "button";
+    item.disabled = !selectable;
+    item.className = `thread${thread.current ? " current" : ""}${thread.goid === session.selectedGoroutine ? " selected" : ""}`;
+    item.setAttribute(
+      "aria-label",
+      selectable
+        ? `Select goroutine ${String(thread.goid)} on OS thread ${String(thread.id)}`
+        : `OS thread ${String(thread.id)} has no displayed goroutine`,
+    );
+    if (selectable) {
+      item.setAttribute(
+        "aria-pressed",
+        String(thread.goid === session.selectedGoroutine),
+      );
+      item.addEventListener("click", () => {
+        host.postMessage({ type: "selectGoroutine", id: thread.goid });
+      });
+    }
     const label = document.createElement("strong");
     label.textContent = `t${String(thread.id)}`;
     const detail = document.createElement("span");

@@ -125,6 +125,35 @@ describe("concurrency webview DOM", () => {
     assert.deepEqual(messages.at(-1), { type: "selectGoroutine", id: 2 });
   });
 
+  it("selects a displayed goroutine from its OS thread row", () => {
+    const { document } = parseHTML("<html><body><div id=app></div></body></html>");
+    const messages: Record<string, unknown>[] = [];
+    mountConcurrencyView(document, {
+      postMessage: (message) => messages.push(content(message)),
+    })(
+      model({
+        snapshot: snapshot(
+          [goroutine(1)],
+          [thread(10, 1), thread(11), thread(12, 99)],
+        ),
+      }),
+    );
+
+    const rows = [
+      ...document.querySelectorAll<HTMLButtonElement>(".thread-list button.thread"),
+    ];
+    assert.equal(rows[0]?.disabled, false);
+    assert.equal(rows[0]?.getAttribute("aria-label"), "Select goroutine 1 on OS thread 10");
+    rows[0]?.click();
+    assert.deepEqual(messages.at(-1), { type: "selectGoroutine", id: 1 });
+
+    assert.equal(rows[1]?.disabled, true);
+    assert.equal(rows[2]?.disabled, true);
+    rows[1]?.click();
+    rows[2]?.click();
+    assert.deepEqual(messages.at(-1), { type: "selectGoroutine", id: 1 });
+  });
+
   it("keeps pointer clicks on nodes instead of capturing them for graph panning", () => {
     const { document, window } = parseHTML("<html><body><div id=app></div></body></html>");
     const messages: Record<string, unknown>[] = [];

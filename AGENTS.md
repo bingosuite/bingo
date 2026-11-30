@@ -3057,7 +3057,7 @@ target metadata, architecture, mode, and entitlements.
 The extension package version is the installed-runtime upgrade boundary:
 material shipped behavior changes must bump both `package.json` and the lockfile
 or VS Code can retain an older bundle under the same identity. The manifest test
-and package verifier pin the current version (**0.7.5**) in source and VSIX
+and package verifier pin the current version (**0.7.6**) in source and VSIX
 metadata.
 The root Run and Debug dropdown exposes two `"type":"bingo"` choices:
 debug the active Go package, and join a running session. There is no curated
@@ -3179,6 +3179,9 @@ collapsed reply. Its identity-only decoder admits 5,000 real goroutines plus
 one synthetic current handle without charging unused names against variable
 node/text budgets. Missing or ambiguous proof reports unavailable. No webview action
 sends Continue, Step, Pause, Kill, or any other run-control command.
+An OS-thread row is selectable only when its scheduled goid is present in the
+snapshot; selecting it reuses the goroutine inspection path. Idle threads and
+goroutines omitted from the snapshot remain non-selectable.
 The mapping queries are deliberately sequential: the first response must consume
 the unknown-stop collapse before its follow-up can prove a full mapping. Native
 packaged worker checks likewise inspect one graph selection at a time; concurrent

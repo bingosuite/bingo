@@ -534,7 +534,10 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .variable-value { min-width: 0; overflow: hidden; color: var(--vscode-debugTokenExpression-value); font-family: var(--vscode-editor-font-family); text-overflow: ellipsis; white-space: nowrap; }
 .variable-type { grid-column: 3; color: var(--vscode-descriptionForeground); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thread-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 6px; }
-.thread { display: grid; padding: 7px; border: 1px solid var(--vscode-widget-border); border-radius: 6px; }
+.thread { display: grid; padding: 7px; border: 1px solid var(--vscode-widget-border); border-radius: 6px; font: inherit; color: inherit; text-align: left; background: transparent; cursor: pointer; }
+.thread:hover:not(:disabled), .thread:focus-visible { border-color: var(--vscode-focusBorder); }
+.thread.selected { background: var(--vscode-list-inactiveSelectionBackground); }
+.thread:disabled { opacity: 1; cursor: default; }
 .thread.current { border-color: var(--vscode-focusBorder); }
 .thread span { color: var(--vscode-descriptionForeground); font-size: 10px; }
 .timeline ol { display: flex; gap: 5px; padding: 0; margin: 0; list-style: none; overflow-x: auto; }

@@ -38,8 +38,9 @@ Variables, Watch, and the Bingo inspector. **0.7.3** retains channel contents
 and adds selected-goroutine stacks, frame locals, and name-only evaluate.
 **0.7.5** makes saved source configurations follow the active Go package instead
 of a fixed examples list, verifies macOS debugger signing before startup, and
-clarifies native access failures.
-Use a matching 0.7.5 companion and server for these features.
+clarifies native access failures. **0.7.6** makes OS thread rows clickable when
+their scheduled goroutine appears in the snapshot; idle or omitted goroutines
+remain non-selectable. Use a matching 0.7.6 companion and server for these features.
 Rerun the command to update, then run
 **Developer: Reload Window** once so the active extension host loads the new
 bundle. Package without installing with `just vscode-package`. Uninstall with:
