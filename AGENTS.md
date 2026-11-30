@@ -4028,10 +4028,10 @@ translator keeps DAP entirely outside the hub — a strictly additive package.
   and breakpoint-stopped native targets, retains a WebSocket observer through
   confirmed exited/idle, and requires exactly one terminal without an invented
   exit code or shared-server shutdown. All DAP specs
-  run in BOTH the linux and darwin containers (the translator is platform-
-  agnostic; only the backend differs). CI: the `dap` label runs in the
-  `fullstack-*` jobs of
-  [debugger-e2e.yml](.github/workflows/debugger-e2e.yml).
+  run in both the linux and darwin Ginkgo containers. The `dap` label runs in the
+  `fullstack-linux-amd64` CI job in
+  [debugger-e2e.yml](.github/workflows/debugger-e2e.yml) and in the local
+  `just e2e-darwin` suite.
 - VS Code: [editors/vscode](editors/vscode/) uses strict TypeScript unit tests
   for endpoint/request validation, telemetry codecs/observer/reconnect/session
   registry, tree normalization/layout/lifecycle, a real lightweight DOM renderer,
@@ -4208,17 +4208,11 @@ side `chan error` — every debugger outcome, failures included, rides the singl
      thread, `SIGKILL`s, and reaps via `wait4` without blocking the engine loop,
      so kill-while-running tears down cleanly instead of deadlocking.
 
-  Each label is its own CI job. CI:
-  [.github/workflows/debugger-e2e.yml](.github/workflows/debugger-e2e.yml).
-  The linux jobs run fully on hosted runners. The darwin jobs compile and
-  codesign the E2E binary on hosted macOS runners (the only CI check that the
-  darwin backend even builds — the unit-test job on ubuntu compiles only the
-  linux backend), but EXECUTION is gated to self-hosted runners via
-  `if: runner.environment == 'self-hosted'`. macOS 14 (Sonoma) blocks
-  `task_for_pid` on GitHub-hosted runners even with the debugger entitlement
-  (the call hangs in the kernel), so the Mach backend can't attach there; hosted
-  runners print a SKIPPED note and go green. Run darwin E2E locally via
-  `just e2e-darwin`.
+  [.github/workflows/debugger-e2e.yml](.github/workflows/debugger-e2e.yml) runs
+  the linux/amd64 backend and full-stack E2E jobs on hosted Ubuntu runners.
+  `just e2e-darwin` builds, signs, and runs the Darwin E2E binary on local Apple
+  Silicon. The PR label records that local result through the verification gate
+  below.
 - **Darwin verification gate**
   ([.github/workflows/darwin-verification-gate.yml](.github/workflows/darwin-verification-gate.yml)):
   because the darwin backend can't be executed in CI, this human-in-the-loop
